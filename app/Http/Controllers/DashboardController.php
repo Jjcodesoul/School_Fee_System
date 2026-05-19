@@ -10,24 +10,27 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $students = Student::count();
+        // General Global Statistics Count Metrics
+        $totalStudents = Student::count();
         $totalCollected = Payment::sum('amount_paid');
         $totalFees = Fee::sum('amount');
 
-        $receivables = Student::all()->sum(function ($student) {
+        // Sum up absolute remaining outstanding systemic account balances
+        $totalReceivables = Student::all()->sum(function ($student) {
             return $student->balance();
         });
 
+        // Populates recent data grid feed logs
         $recentPayments = Payment::with(['student', 'fee'])
             ->latest()
             ->take(5)
             ->get();
 
         return view('dashboard', compact(
-            'students',
+            'totalStudents',
             'totalCollected',
             'totalFees',
-            'receivables',
+            'totalReceivables',
             'recentPayments'
         ));
     }

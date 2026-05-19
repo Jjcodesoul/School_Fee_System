@@ -85,27 +85,11 @@
 
             <label>Payment Method</label>
 
-            <select name="payment_method"
-                    class="form-control"
-                    required>
-
-                <option value="">
-                    Select Method
-                </option>
-
-                <option value="Cash">
-                    Cash
-                </option>
-
-                <option value="GCash">
-                    GCash
-                </option>
-
-                <option value="Bank">
-                    Bank
-                </option>
-
-            </select>
+            <select name="payment_method" class="form-control" required>
+    <option value="Cash">Cash</option>
+    <option value="GCash">GCash</option>
+    <option value="Bank">Bank</option>
+</select>
 
         </div>
 
